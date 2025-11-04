@@ -42,7 +42,7 @@ export const richmat = async (mqtt: IMQTTConnection, esphome: IESPConnection) =>
         name,
         JSON.stringify({ name, address, manufacturerDataList, serviceUuidsList })
       );
-      continue;
+      throw new Error('[Richmat] Device not supported, exiting');
     }
 
     const { remoteCode, ...device } = devicesMap[mac] || devicesMap[name.toLowerCase()];
