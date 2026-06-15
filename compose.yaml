@@ -1,7 +1,9 @@
 services:
   smartbed:
     container_name: smartbed
-    image: smartbed-mqtt
+    build:
+      context: .
+      dockerfile: Dockerfile
     environment:
       - CONFIG_PATH=/data/options.json
     volumes:
